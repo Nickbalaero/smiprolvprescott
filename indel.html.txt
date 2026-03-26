@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Форум</title>
+<style>
+body {font-family: Arial; margin:0; background:#f4f4f4;}
+header {background:#333; color:#fff; padding:15px; text-align:center;}
+nav {display:flex; background:#555;}
+nav button {flex:1; padding:14px; border:none; background:#555; color:white; cursor:pointer;}
+nav button:hover {background:#777;}
+.tab {display:none; padding:20px;}
+.active {display:block;}
+.article, .post {background:white; padding:15px; margin:10px 0; border-radius:8px;}
+textarea {width:100%; height:80px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Мой форум</h1>
+</header>
+
+<nav>
+<button onclick="openTab('home')">Главная</button>
+<button onclick="openTab('forum')">Форум</button>
+<button onclick="openTab('about')">О сайте</button>
+</nav>
+
+<div id="home" class="tab active">
+<div class="article" contenteditable="true">
+<h2>Статья</h2>
+<p>Нажми сюда и редактируй текст статьи прямо на сайте.</p>
+</div>
+</div>
+
+<div id="forum" class="tab">
+<div>
+<textarea id="postText" placeholder="Напиши сообщение..."></textarea>
+<button onclick="addPost()">Опубликовать</button>
+</div>
+<div id="posts"></div>
+</div>
+
+<div id="about" class="tab">
+<div class="article" contenteditable="true">
+<h2>О сайте</h2>
+<p>Этот текст тоже можно редактировать.</p>
+</div>
+</div>
+
+<script>
+function openTab(tabId) {
+    let tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => tab.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+}
+
+function addPost() {
+    let text = document.getElementById('postText').value;
+    if(text.trim() === '') return;
+    let post = document.createElement('div');
+	 post.className = 'post';
+    post.textContent = text;
+
+    document.getElementById('posts').prepend(post);
+    document.getElementById('postText').value = ''; 
+}
+
+</html>
