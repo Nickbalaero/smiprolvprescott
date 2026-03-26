@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Главная с внутренними вкладками</title>
+<style>
+body {font-family: Arial; margin:0; background:#f4f4f4;}
+header {background:#333; color:#fff; padding:15px; text-align:center;}
+nav {display:flex; background:#555;}
+nav button {flex:1; padding:14px; border:none; background:#555; color:white; cursor:pointer;}
+nav button:hover {background:#777;}
+.tab {display:none; padding:20px;}
+.active {display:block;}
+.article {background:white; padding:15px; margin:10px 0; border-radius:8px;}
+
+/* Внутренние вкладки */
+.subtab {display:none; padding:10px; background:#eef; border-radius:5px; margin-top:10px;}
+.subtab.active {display:block;}
+.subtab-btn {margin-right:5px; padding:5px 10px; cursor:pointer;}
+.subtab-btn:hover {background:#ccc;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Помощник СМИ г. Лас-Вентурас (Prescott) - Василий</h1>
+</header>
+
+<nav>
+<button onclick="openTab('home')">Главная</button>
+<button onclick="openTab('forum')">Правила Редактирования Обьявлений</button>
+<button onclick="openTab('about')">О сайте</button>
+</nav>
+
+<!-- Главная вкладка -->
+<div id="home" class="tab active">
+<div class="article">
+
+<h2>Главная</h2>
+
+<!-- Кнопки внутренних вкладок для статей -->
+<div>
+<button class="subtab-btn" onclick="openSubTab('article1')">Статья 1</button>
+<button class="subtab-btn" onclick="openSubTab('article2')">Статья 2</button>
+</div>
+
+<!-- Контент внутренних вкладок -->
+<div id="article1" class="subtab active">
+<h3>Статья 1. Общие положения</h3>
+<p>Раздел 1. Любые объявления редактируются строго на русском языке, при этом обязательно соблюдение правил грамматики и орфографии.</p>
+<p>Раздел 2. К редактированию объявлений допускаются сотрудники с 2 порядковой должности.</p>
+</div>
+
+<div id="article2" class="subtab">
+<h3>Статья 2. Запрещено редактировать объявления содержащие:</h3>
+<ol>
+<li>Нецензурную лексику и оскорбления, в том числе завуалированные [Номерные знаки с оск. символами, поиск людей с оск. именами и тп];</li>
+<li>Не соответствующую реальности информацию. (( ООС информацию, например: промо-коды, ВК/ТГ, сторонние интернет-ресурсы и тп )).</li>
+<li>Упоминания оружия/укропа/патронов/отмычек.</li>
+<li>Две и более цены/бюджета (вилка: от цена до цена), стоимость должна быть конкретной.</li>
+<li>Рекламу продажи/сдачи в аренду недвижимого имущества без указания номера или города.</li>
+<li>Рекламу продажи бизнеса без указания его типа.</li>
+<li>Рекламу продажи транспорта без указания его марки.</li>
+<li>Рекламу продажи трейлера без указания его класса.</li>
+<li>Рекламу продажи аксессуара без указания названия.</li>
+<li>Рекламу продажи видеокарты без указания уровня.</li>
+<li>В день тишины или выборов объявления по поводу вступления в партию/голосования.</li>
+<li>Рекламу продажи/покупки/сдачи в аренду нескольких предметов разных типов.</li>
+<li>Рекламу объявления способом СТК без рекламы СТК.</li>
+<li>Рекламу объявления маркетологом без рекламы бизнеса.</li>
+</ol>
+</div>
+
+</div>
+</div>
+
+<!-- Другие вкладки -->
+<div id="forum" class="tab">
+<p>Форум...</p>
+</div>
+
+<div id="about" class="tab">
+<p>О сайте...</p>
+</div>
+
+<script>
+// Главные вкладки
+function openTab(tabName) {
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => tab.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+}
+
+// Внутренние вкладки (для статей)
+function openSubTab(subTabName) {
+    const subTabs = document.querySelectorAll('.subtab');
+    subTabs.forEach(st => st.classList.remove('active'));
+    document.getElementById(subTabName).classList.add('active');
+}
+</script>
+
+</body>
+</html>
